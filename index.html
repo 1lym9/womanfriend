@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>美女缘分探测</title>
+  <style>
+    body {
+      font-family: "Arial",  sans-serif;
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background: #e3f2fd;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #1976d2;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .input-group {
+      margin: 15px 0;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #424242;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #bbdefb;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      margin-top: 20px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    button:hover {
+      background: #1565c0;
+    }
+    #result {
+      margin-top: 30px;
+      padding: 20px;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>美女缘分终极探测</h1>
+  
+  <div class="input-group">
+    <label for="age">你的年龄</label>
+    <input type="number" id="age" min="18" max="100" placeholder="请输入年龄">
+  </div>
+  
+  <div class="input-group">
+    <label for="星座">你的星座</label>
+    <select id="星座">
+      <option value="">请选择</option>
+      <option value="白羊">白羊座</option>
+      <option value="金牛">金牛座</option>
+      <option value="双子">双子座</option>
+      <option value="巨蟹">巨蟹座</option>
+      <option value="狮子">狮子座</option>
+      <option value="处女">处女座</option>
+      <option value="天秤">天秤座</option>
+      <option value="天蝎">天蝎座</option>
+      <option value="射手">射手座</option>
+      <option value="摩羯">摩羯座</option>
+      <option value="水瓶">水瓶座</option>
+      <option value="双鱼">双鱼座</option>
+    </select>
+  </div>
+  
+  <div class="input-group">
+    <label for="理想型">理想美女类型</label>
+    <select id="理想型">
+      <option value="">请选择</option>
+      <option value="甜妹">元气甜妹型</option>
+      <option value="御姐">气场御姐型</option>
+      <option value="知性">知性温柔型</option>
+      <option value="飒爽">飒爽酷女孩</option>
+    </select>
+  </div>
+  
+  <button onclick="checkResult()">开始探测</button>
+  <div id="result"></div>
+
+  <script>
+    function checkResult() {
+      const age = document.getElementById('age').value;
+      const 星座 = document.getElementById('星座').value;
+      const 理想型 = document.getElementById('理想型').value;
+      
+      if (!age || !星座 || !理想型) {
+        alert("信息要填全哦~");
+        return;
+      }
+      
+      const result = document.getElementById('result');
+      result.style.display = 'block';
+      result.innerHTML = '<p style="text-align:center; color:#666;">正在计算缘分指数...</p>';
+      
+      setTimeout(() => {
+        result.style.background = '#e3f2fd';
+        result.innerHTML = `
+          <p style="color:#0d47a1; font-size:20px; text-align:center;">探测结果：</p>
+          <p style="font-size:24px; text-align:center; font-weight:bold; color:#0d47a1;">
+            你永久遇不到好看的美女<br>
+            你永远找不到美女！
+          </p>
+          <p style="text-align:center; color:#666; margin-top:20px;">
+            （系统说了，这事儿没商量😎）
+          </p>
+        `;
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
